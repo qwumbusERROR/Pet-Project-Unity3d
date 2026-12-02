@@ -12,5 +12,5 @@ public sealed class CharacterMotion
         _input = input;
         _controller = controller;
     }
-
+    
 }

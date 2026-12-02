@@ -1,8 +1,9 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using VContainer.Unity;
 
-public sealed class PlayerInputReader : InputSystem_Actions.IPlayerActions, IDisposable
+public sealed class PlayerInputReader : InputSystem_Actions.IPlayerActions, IStartable, IDisposable
 {
     private readonly InputSystem_Actions _actions;
 
@@ -15,17 +16,19 @@ public sealed class PlayerInputReader : InputSystem_Actions.IPlayerActions, IDis
     {
         _actions = actions;
         _actions.Player.SetCallbacks(this);
-        
-        Enable();
     }
+
+    public void Start() => Enable();
 
     public void Enable()
     {
+        if (_actions.Player.enabled) return;
         _actions.Player.Enable();
     }
 
     public void Disable()
     {
+        if (!_actions.Player.enabled) return;
         _actions.Player.Disable();
     }
 
@@ -51,7 +54,6 @@ public sealed class PlayerInputReader : InputSystem_Actions.IPlayerActions, IDis
     public void Dispose()
     {
         Disable();
-
         _actions.Player.RemoveCallbacks(this);
     }
 }
